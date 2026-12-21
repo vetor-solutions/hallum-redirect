@@ -3,26 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hallúm Empório Bar — Cardápio Digital</title>
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://hallum.vetorsolutions.dev.br/">
-<script>
-(function () {
-  var base = 'https://vetorsolutions.dev.br';
-  var path = window.location.pathname || '/';
-  var targetPath;
-  if (path === '/' || path === '/index.html' || path === '/404.html') {
-    targetPath = '/hallum/';
-  } else if (path === '/hallum' || path.indexOf('/hallum/') === 0) {
-    targetPath = path === '/hallum' ? '/hallum/' : path;
-  } else {
-    targetPath = '/hallum' + (path.charAt(0) === '/' ? path : '/' + path);
-  }
-  window.location.replace(base + targetPath + window.location.search + window.location.hash);
-})();
-</script>
+<title>Hallúm Empório Bar</title>
+<meta name="robots" content="noindex">
+<script>location.replace('/' + location.search + location.hash)</script>
 </head>
-<body>
-<p>Redirecionando para <a href="https://vetorsolutions.dev.br/hallum/">Hallúm Empório Bar — Cardápio Digital</a>…</p>
-</body>
+<body><p><a href="/">Abrir o cardápio do Hallúm</a></p></body>
 </html>

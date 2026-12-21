@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hallum.vetorsolutions.dev.br/sitemap.xml

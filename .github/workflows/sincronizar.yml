@@ -1,0 +1,27 @@
+name: Sincronizar cardapio
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar public/hallum do site da Vetor
+        run: |
+          git clone --depth 1 https://github.com/vetor-solutions/vetor-solutions /tmp/vetor
+          rsync -a --delete \
+            --exclude .git --exclude .github --exclude CNAME --exclude README.md \
+            --exclude robots.txt --exclude sitemap.xml --exclude 404.html --exclude 'google*.html' \
+            /tmp/vetor/public/hallum/ ./
+      - name: Publicar se mudou
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "sem mudancas"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "sincroniza cardapio"
+          git push
